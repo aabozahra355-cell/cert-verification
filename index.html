@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Certificate Verification</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6') no-repeat center center/cover;
+  text-align: center;
+  padding: 100px;
+}
+
+.container {
+  background: rgba(255,255,255,0.9);
+  padding: 40px;
+  border-radius: 15px;
+  display: inline-block;
+}
+
+input {
+  padding: 15px;
+  width: 250px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+button {
+  padding: 15px 25px;
+  background: #2e7d32;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.result {
+  margin-top: 20px;
+  font-size: 18px;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Certificate Verification</h2>
+
+  <input id="serial" type="text" placeholder="Enter Serial Number">
+  <button onclick="search()">Verify</button>
+
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+function search() {
+  var serial = document.getElementById("serial").value;
+
+  fetch("https://script.google.com/macros/s/AKfycbykHaSLpSqQPIC4BdM3GOSUW43BfoXA05-8GvUN0FOhRVkmt0b2HZ8IGXhHojOoPgQ/exec?serial=" + serial)
+    .then(res => res.text())
+    .then(data => {
+      document.getElementById("result").innerHTML = data;
+    });
+}
+</script>
+
+</body>
+</html>
